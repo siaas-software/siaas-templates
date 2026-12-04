@@ -16,10 +16,9 @@ Both definitions are portable `siaas-project-v2` bundles, `model:null`, no sourc
 
 ## Video test matrix
 
-1. Offline baseline as above. No compatible backend/model → explicit unavailable, no fake MP4/GIF.
-2. Select user-approved short storyboard (e.g. 2 seconds, 8 fps, 256×256), compute exactly 16 frames with deterministic code, confirm resource estimate against the actual machine, select compatible licensed video model only after verified backend capability. **Wan 2.1 1.3B compatibility is a test question, not an assumption**.
-3. Run the native video generation process with stable-diffusion.cpp for generation; use FFmpeg only for frame assembly, transcoding or editing. Verify actual output is decodable, codec/container, frame dimensions, frame rate, duration and frame count against supported tolerances.
-4. Check explicit model-download consent, Gateway ALLOW/ASK/DENY, safe output paths, cancellation, timeout, partial-file cleanup, bounded threads/RAM/VRAM and no overwrite. Do not claim benchmarked speed on hardware not actually tested.
+1. Import the preset and confirm that it starts with empty sources and disabled orchestration.
+2. Select local photos, request the supported FFmpeg assembly operation and record the scoped permission decision. Decode the output and check the frame order, dimensions and duration.
+3. Exercise cancellation, denial and staging cleanup. A request for generative video must return unavailable before launch on every hardware profile. Wan2.1 is outside RC7 scope.
 
 ## Reporting
 

@@ -83,8 +83,8 @@
     "order": 13,
     "category": "Work",
     "description": {
-      "en": "Plan and validate short local video generation, with FFmpeg only for deterministic processing.",
-      "it": "Pianifica e verifica la generazione locale di brevi video, con FFmpeg solo per elaborazioni deterministiche."
+      "en": "Plan and assemble a local video from photos with FFmpeg.",
+      "it": "Pianifica e monta un video locale da fotografie con FFmpeg."
     }
   }
 }
