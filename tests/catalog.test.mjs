@@ -12,9 +12,8 @@ const assignments = {
   'pdf-maintenance-acceptance': 'lavender',
   'spreadsheet-purchase-reconciliation': 'aqua',
   'business-launch-plan': 'lemon',
-  'ai-video-studio': 'slate',
 };
-test('ten official semantic assignments and portable catalog parity', () => {
+test('nine official semantic assignments and portable catalog parity', () => {
   const catalog = JSON.parse(readFileSync('catalog.json', 'utf8'));
   assert.equal(catalog.version, 2);
   assert.deepEqual(catalog.templates.map(t => t.id).sort(), Object.keys(assignments).sort());
@@ -155,24 +154,8 @@ test('business launch synthetic financial scenarios have exact internally consis
   assert.equal(values.stress.revenue - values.stress.variable - values.stress.fixed - values.stress.setup, -127500);
 });
 
-test('RC7.1 keeps only the portable deterministic video preset', () => {
-  const catalog = JSON.parse(readFileSync('catalog.json', 'utf8'));
-  assert.equal(catalog.templates.some(t => t.id === 'ai-image-studio'), false);
-  {
-    const id = 'ai-video-studio';
-    const preset = catalog.templates.find(t => t.id === id);
-    assert(preset);
-    assert.equal(preset.format, 'siaas-project-v2');
-    assert.equal(preset.project.assistants.length, 2);
-    assert.deepEqual(preset.project.orchestration.assistant_indices, [0, 1]);
-    assert.equal(preset.project.orchestration.max_steps, 2);
-    assert.equal(preset.project.orchestration.enabled, false);
-    assert.equal(preset.project.orchestration.share_results, false);
-    for (const assistant of preset.project.assistants) {
-      assert.equal(assistant.model, null);
-      assert.deepEqual(assistant.sources, []);
-      assert.match(assistant.instructions, /local|tool/i);
-      assert(assistant.instructions.length > 200 && assistant.instructions.length <= 6000);
-    }
-  }
+test('RC7.1 excludes retired studio presets', () => {
+  const { templates } = JSON.parse(readFileSync('catalog.json', 'utf8'));
+  assert.equal(templates.length, 9);
+  assert(!templates.some(t => /^ai-(image|video)-studio$/.test(t.id)));
 });
