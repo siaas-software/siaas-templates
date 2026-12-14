@@ -12,10 +12,9 @@ const assignments = {
   'pdf-maintenance-acceptance': 'lavender',
   'spreadsheet-purchase-reconciliation': 'aqua',
   'business-launch-plan': 'lemon',
-  'ai-image-studio': 'rose',
   'ai-video-studio': 'slate',
 };
-test('eleven official semantic assignments and portable catalog parity', () => {
+test('ten official semantic assignments and portable catalog parity', () => {
   const catalog = JSON.parse(readFileSync('catalog.json', 'utf8'));
   assert.equal(catalog.version, 2);
   assert.deepEqual(catalog.templates.map(t => t.id).sort(), Object.keys(assignments).sort());
@@ -156,9 +155,11 @@ test('business launch synthetic financial scenarios have exact internally consis
   assert.equal(values.stress.revenue - values.stress.variable - values.stress.fixed - values.stress.setup, -127500);
 });
 
-test('two RC7 media presets are portable, scoped, and never promise unavailable render tools', () => {
+test('RC7.1 keeps only the portable deterministic video preset', () => {
   const catalog = JSON.parse(readFileSync('catalog.json', 'utf8'));
-  for (const id of ['ai-image-studio', 'ai-video-studio']) {
+  assert.equal(catalog.templates.some(t => t.id === 'ai-image-studio'), false);
+  {
+    const id = 'ai-video-studio';
     const preset = catalog.templates.find(t => t.id === id);
     assert(preset);
     assert.equal(preset.format, 'siaas-project-v2');
